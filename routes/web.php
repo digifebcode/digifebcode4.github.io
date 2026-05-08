@@ -5,6 +5,7 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PendaftarController;
 use App\Http\Controllers\AspirasiController;
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\AnggotaController;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
@@ -21,3 +22,9 @@ Route::get('/admin/dashboard', [AdminController::class, 'dashboard'])->name('adm
 Route::post('/admin/pendaftar/{id}/acc', [AdminController::class, 'acc'])->name('admin.acc');
 Route::post('/admin/pendaftar/{id}/delete', [AdminController::class, 'delete'])->name('admin.delete');
 Route::get('/admin/aspirasi', [AdminController::class, 'aspirasi'])->name('admin.aspirasi');
+
+// Anggota
+Route::get('/anggota/login', [AnggotaController::class, 'loginForm'])->name('anggota.login');
+Route::post('/anggota/login', [AnggotaController::class, 'login'])->name('anggota.login.post');
+Route::post('/anggota/logout', [AnggotaController::class, 'logout'])->name('anggota.logout');
+Route::get('/anggota/dashboard', [AnggotaController::class, 'dashboard'])->name('anggota.dashboard');

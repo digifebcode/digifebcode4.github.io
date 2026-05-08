@@ -1,5 +1,5 @@
 @extends('layouts.admin')
-@section('title', 'Daftar Pendaftar  Admin HMIT')
+@section('title', 'Daftar Pendaftar Admin HMIT')
 
 @section('content')
 <div class="page-title">📋 Daftar Pendaftar Anggota</div>

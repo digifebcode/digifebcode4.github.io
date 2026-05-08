@@ -11,7 +11,7 @@
 .top-banner p { font-size: 13px; opacity: 0.9; }
 .card-body { padding: 28px; }
 .subtitle { font-size: 14px; color: #777; margin-bottom: 24px; line-height: 1.6; }
-.menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.menu-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
 .menu-card {
     background: #fff8f0; border: 2px solid #ffe0b2; border-radius: 10px;
     padding: 20px 14px; text-decoration: none; color: #333;
@@ -48,6 +48,11 @@
                     <div class="menu-icon">💬</div>
                     <div class="menu-label">Aspirasi</div>
                     <div class="menu-desc">Sampaikan aspirasi dan masukan Anda</div>
+                </a>
+                <a href="{{ route('anggota.login') }}" class="menu-card">
+                    <div class="menu-icon">🔐</div>
+                    <div class="menu-label">Login Anggota</div>
+                    <div class="menu-desc">Masuk ke halaman anggota HIMATIF</div>
                 </a>
             </div>
         </div>

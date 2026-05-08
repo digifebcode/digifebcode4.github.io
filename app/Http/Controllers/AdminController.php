@@ -49,13 +49,20 @@ class AdminController extends Controller
         return view('admin.dashboard', compact('pendaftars'));
     }
 
-    public function acc($id)
-    {
-        if (!$this->checkAuth()) return redirect()->route('admin.login');
-        $pendaftar = Pendaftar::findOrFail($id);
-        $pendaftar->update(['status' => 'diterima']);
-        return back()->with('success', "Pendaftaran {$pendaftar->nama} berhasil diterima.");
-    }
+public function acc($id)
+{
+    if (!$this->checkAuth()) return redirect()->route('admin.login');
+
+    $pendaftar = Pendaftar::findOrFail($id);
+
+    // Set password default = NIM mereka
+    $pendaftar->update([
+        'status'   => 'diterima',
+        'password' => \Illuminate\Support\Facades\Hash::make($pendaftar->nim),
+    ]);
+
+    return back()->with('success', "Pendaftaran {$pendaftar->nama} berhasil diterima. Password default: NIM mereka.");
+}
 
     public function delete($id)
     {
